@@ -1,6 +1,6 @@
 /* قصص الصحابة — offline shell + on-demand audio caching */
-var SHELL = 'sahaba-shell-v2';
-var MEDIA = 'sahaba-media-v2';
+var SHELL = 'sahaba-shell-v3';
+var MEDIA = 'sahaba-media-v3';
 var SHELL_FILES = [
     './',
     './index.html',
