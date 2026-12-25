@@ -1,6 +1,6 @@
 /* قصص الصحابة — offline shell + on-demand audio caching */
-var SHELL = 'sahaba-shell-v1';
-var MEDIA = 'sahaba-media-v1';
+var SHELL = 'sahaba-shell-v2';
+var MEDIA = 'sahaba-media-v2';
 var SHELL_FILES = [
     './',
     './index.html',
@@ -8,13 +8,13 @@ var SHELL_FILES = [
     './app.js',
     './data.js',
     './manifest.webmanifest',
-    './icon-192.png',
-    './icon-512.png',
-    './cover-abubakr.jpg',
-    './cover-omar.jpg',
-    './cover-bilal.jpg',
-    './cover-khalid.jpg',
-    './cover-saad.jpg'
+    './icons/icon-192.png',
+    './icons/icon-512.png',
+    './img/cover-abubakr.jpg',
+    './img/cover-omar.jpg',
+    './img/cover-bilal.jpg',
+    './img/cover-khalid.jpg',
+    './img/cover-saad.jpg'
 ];
 
 self.addEventListener('install', function (event) {
