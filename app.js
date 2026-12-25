@@ -50,7 +50,7 @@
         var cards = STORIES.map(function (s) {
             return '' +
                 '<a class="card" href="#/story/' + s.slug + '">' +
-                    '<img src="' + s.cover + '" alt="' + esc(s.coverAlt) + '" loading="lazy">' +
+                    '<img src="img/' + s.cover + '" alt="' + esc(s.coverAlt) + '" loading="lazy">' +
                     '<span class="card-body">' +
                         '<span class="card-meta"><span class="num">' + ar(s.number) + '</span>' +
                         '<span>' + ar(s.minutes) + ' دقايق</span>' +
@@ -67,7 +67,9 @@
             '<p class="sub">خمس قصص · بصوت مصري · بمصادرها</p>' +
             '<p class="intro">حكايات من سيرة أصحاب النبي، بالمصري البسيط. كل قصة بمصدرها، وكل صورة فيها للمكان والجو، من غير أي رسم لأي شخص.</p>' +
             '<h2 class="section-label">اختار قصة</h2>' +
-            '<div class="cards">' + cards + '</div>';
+            '<div class="cards">' + cards + '</div>' +
+            '<h2 class="section-label">إفصاح</h2>' +
+            '<p class="note">الصوت في الحلقات راوي آلي، مولّد بالذكاء الاصطناعي، مش صوت إنسان. والنصوص مكتوبة بمساعدة الذكاء الاصطناعي ومراجَعة على المصادر المكتوبة تحت كل قصة. الصور كلها مولّدة وبتوضّح المكان والجو بس: مفيش أي صورة لشخص ولا رسم لوجه.</p>';
     }
 
     function storyView(slug) {
@@ -83,13 +85,14 @@
             '<a class="back" href="#/">→ كل القصص</a>' +
             '<p class="story-label">قصة ' + ar(s.number) + '</p>' +
             '<h1 class="story-title">' + esc(s.title) + '</h1>' +
-            '<img class="cover" src="' + s.cover + '" alt="' + esc(s.coverAlt) + '">' +
+            '<img class="cover" src="img/' + s.cover + '" alt="' + esc(s.coverAlt) + '">' +
             (s.audio ? playerMarkup(s) : '') +
             body +
             '<div class="key">' + esc(s.summary) + '</div>' +
             '<h2 class="section-label">المصادر</h2>' +
             '<ul class="sources">' + sources + '</ul>' +
             (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
+            '<p class="note">الصوت راوي آلي مولّد بالذكاء الاصطناعي. والنص مكتوب بمساعدة الذكاء الاصطناعي، ومراجَع على المصادر اللي فوق.</p>' +
             '<div class="pager">' +
                 (prev ? '<a href="#/story/' + prev.slug + '">القصة اللي قبلها: ' + esc(prev.title) + '</a>' : '') +
                 (next ? '<a href="#/story/' + next.slug + '">القصة اللي بعدها: ' + esc(next.title) + '</a>' : '') +
@@ -130,7 +133,7 @@
         var contBtn = box.querySelector('.cont');
 
         if (audio) { audio.pause(); }
-        audio = new Audio(s.audio);
+        audio = new Audio('audio/' + s.audio);
         audio.preload = 'metadata';
         audio.playbackRate = state.rate;
 
