@@ -1,0 +1,188 @@
+/* قصص الصحابة — static app styles (RTL, mobile first) */
+:root {
+    --ink: #251f21;
+    --ink2: #585254;
+    --teal: #73a89a;
+    --hair: #eae9ea;
+    --sand: #f4efec;
+    --page: #fff;
+    --red: #ed313e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", "Droid Arabic Naskh", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; }
+
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--hair);
+    backdrop-filter: blur(6px);
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+}
+
+.install-btn {
+    border: 1px solid var(--hair);
+    background: var(--sand);
+    color: var(--ink);
+    border-radius: 999px;
+    min-height: 38px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+}
+
+.lede { margin: 0 0 6px; font-size: 26px; line-height: 1.35; letter-spacing: -0.02em; font-weight: 700; }
+.sub { margin: 0 0 8px; color: var(--ink2); font-size: 13px; }
+.intro { margin: 0 0 22px; color: var(--ink2); font-size: 15px; }
+
+.section-label {
+    margin: 26px 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cards { display: grid; gap: 14px; }
+
+.card {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--hair);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--sand);
+}
+
+.card-body { padding: 10px 12px 14px; }
+.card-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink2); }
+.num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 999px;
+    background: var(--sand); font-weight: 700; font-size: 12px;
+}
+.has-audio { color: var(--teal); font-weight: 700; }
+.card-title { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.card-hook {
+    display: block; margin-top: 4px; font-size: 13px; color: var(--ink2); line-height: 1.7;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* story page */
+.back { display: inline-block; margin-bottom: 12px; color: var(--ink2); text-decoration: none; font-size: 14px; }
+.story-label { color: var(--ink2); font-size: 13px; margin: 0 0 4px; }
+h1.story-title { font-size: 24px; line-height: 1.4; margin: 0 0 12px; letter-spacing: -0.02em; }
+.cover { width: 100%; border-radius: 16px; display: block; background: var(--sand); }
+
+/* player */
+.player {
+    margin: 16px 0 22px;
+    border: 1px solid var(--hair);
+    border-radius: 16px;
+    padding: 12px;
+    background: #fff;
+}
+.player-row { display: flex; align-items: center; gap: 8px; direction: ltr; }
+.player-row.controls { margin-bottom: 8px; }
+.player-row .grow { flex: 1 1 auto; }
+.sheet[hidden] { display: none; }
+.play {
+    flex: none; width: 46px; height: 46px; border-radius: 999px; border: 0;
+    background: var(--ink); color: #fff; font-size: 15px; cursor: pointer;
+}
+.skip, .rate, .cont {
+    flex: none; border: 1px solid var(--hair); background: #fff; color: var(--ink);
+    border-radius: 999px; min-height: 36px; padding: 0 10px; font: inherit; font-size: 12px; cursor: pointer;
+}
+.cont.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.track { flex: 1 1 auto; min-width: 50px; }
+.track input[type="range"] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+    background: var(--hair); cursor: pointer;
+}
+.track input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 16px; height: 16px; border-radius: 999px; background: var(--ink);
+}
+.track input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 999px; background: var(--ink); }
+.time { flex: none; font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.player-note { margin: 8px 0 0; font-size: 12px; color: var(--red); }
+.player-title { margin: 10px 0 0; font-size: 12px; color: var(--ink2); }
+
+p.body { margin: 0 0 16px; font-size: 16px; line-height: 1.95; }
+
+.key {
+    margin: 18px 0;
+    padding: 12px 14px;
+    border-inline-start: 3px solid var(--teal);
+    background: #faf8f7;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.sources { margin: 8px 0 0; padding-inline-start: 18px; color: var(--ink); font-size: 14px; line-height: 1.9; }
+.sources li { margin-bottom: 6px; }
+.note { color: var(--ink2); font-size: 12.5px; line-height: 1.8; margin: 10px 0 0; }
+
+.pager { display: flex; flex-direction: column; gap: 10px; margin: 26px 0 10px; }
+.pager a {
+    display: block; text-decoration: none; border: 1px solid var(--hair); border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; font-weight: 600;
+}
+
+.foot { border-top: 1px solid var(--hair); margin-top: 20px; padding: 16px; color: var(--ink2); font-size: 12px; text-align: center; }
+
+/* sheet */
+.sheet { position: fixed; inset: 0; background: rgba(37, 31, 33, 0.45); display: flex; align-items: flex-end; z-index: 50; }
+.sheet-card { position: relative; background: #fff; border-radius: 18px 18px 0 0; padding: 20px 18px 28px; width: 100%; }
+.sheet-card h2 { margin: 0 0 10px; font-size: 19px; }
+.sheet-card p { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+.sheet-close {
+    position: absolute; inset-inline-start: 12px; top: 10px; width: 36px; height: 36px;
+    border: 0; background: transparent; font-size: 24px; line-height: 1; color: var(--ink2); cursor: pointer;
+}
+
+@media (min-width: 640px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    .card img { aspect-ratio: 16 / 10; }
+    .pager { flex-direction: row; }
+    .pager a { flex: 1; }
+}
